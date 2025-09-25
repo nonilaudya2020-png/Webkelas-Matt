@@ -1,0 +1,140 @@
+/* Reset box-sizing */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Body */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f9f9f9;
+}
+
+/* Sidebar */
+.sidebar {
+  height: 100%;
+  width: 250px;
+  position: fixed;
+  top: 0;
+  left: -250px;
+  background: #2c3e50;
+  color: #fff;
+  padding-top: 20px;
+  transition: 0.3s;
+  z-index: 1000;
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+.sidebar h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.sidebar a,
+.sidebar .dropdown-btn {
+  padding: 10px 20px;
+  display: block;
+  text-decoration: none;
+  color: #fff;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box; /* fix offside */
+}
+
+.sidebar a:hover,
+.sidebar .dropdown-btn:hover {
+  background: #34495e;
+}
+
+.dropdown-container {
+  display: none;
+  padding-left: 20px;
+}
+
+.dropdown-container.active {
+  display: block;
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  z-index: 900;
+}
+
+.overlay.active {
+  display: block;
+}
+
+/* Main Content */
+.main-content {
+  margin-left: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: 0.3s;
+}
+
+.logo {
+border-radius: 50px;
+
+
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #ecf0f1;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.menu-btn {
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.content {
+  flex: 1;
+  margin: 20px 0;
+  text-align: center; /* ketengahin teks */
+}
+
+/* Footer */
+footer {
+  background: #00adb5;
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  border-radius: 0;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%; /* full width */
+}
+
+/* Desktop Mode */
+@media (min-width: 768px) {
+  .main-content {
+    margin-left: 0; /* biar tetap responsif */
+  }
+  .overlay {
+    display: none !important; /* overlay gak dipakai di layar gede */
+  }
+}
+

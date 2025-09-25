@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin - Web Kelas</title>
+  <link rel="stylesheet" href="siswa.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <h2>Dashboard Admin</h2>
+    <a href="index.html">Beranda</a>
+    <button class="dropdown-btn">Data ▼</button>
+    <div class="dropdown-container">
+      <a href="siswa.html">List Siswa</a>
+      <a href="#">List Guru</a>
+      <a href="#">Info Keterangan Jurusan</a>
+    </div>
+  </div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Main Content -->
+  <div class="main-content" id="main">
+    <header>
+      <span class="menu-btn" id="menuBtn">☰</span>
+      <h1>List siswa XPPLG3</h1>
+    </header>
+
+
+    <div class="container">
+        <button class="btn-tambah">+ Tambah Siswa</button>
+
+        <table class="tabel-siswa">
+            <thead>
+                <tr>
+                    <th>NIS/NISN</th>
+                    <th>Nama Lengkap</th>
+                    <th>Kelas</th>
+                    <th>Jenis Kelamin</th>
+                    <th>Tanggal Lahir</th>
+                    <th>Alamat Singkat</th>
+                   
+                    <th class="kolom-aksi">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1234020907</td>
+                    <td>Don Matteu A.W.</td>
+                    <td>X PPLG 3</td>
+                    <td>Laki-Laki</td>
+                    <td>02/09/2007</td>
+                    <td>Laladon</td>
+                    <td class="kolom-aksi">
+                        <button class="btn-aksi btn-edit">Edit</button>
+                        <button class="btn-aksi btn-delete">Delete</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>12345679</td>
+                    <td>Yves Saint Laurent</td>
+                    <td>X PPLG 3</td>
+                    <td>Laki-Laki</td>
+                    <td>04/09/2008</td>
+                    <td>Ciomas hll</td>
+                    
+                       
+                    </td>
+                    <td class="kolom-aksi">
+                        <button class="btn-aksi btn-edit">Edit</button>
+                        <button class="btn-aksi btn-delete">Delete</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>12348545</td>
+                    <td>Light Yagami</td>
+                    <td>X PPLG 3</td>
+                    <td>Laki-Laki</td>
+                    <td>24/06/209</td>
+                    <td>Ciomas Permai</td>
+                 
+                
+                    <td class="kolom-aksi">
+                        <button class="btn-aksi btn-edit">Edit</button>
+                        <button class="btn-aksi btn-delete">Delete</button>
+                    </td>
+                </tr>
+                 <tr>
+                    <td>12333551</td>
+                    <td>Crystal</td>
+                    <td>X PPLG 3</td>
+                    <td>Perempuan</td>
+                    <td>19/05/2008</td>
+                    <td>Kretek</td>
+                    
+                    <td class="kolom-aksi">
+                        <button class="btn-aksi btn-edit">Edit</button>
+                        <button class="btn-aksi btn-delete">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+ 
+  
+
+  <footer>
+    <p>© 2025 4 trio. All rights reserved.</p>
+  </footer>
+
+  <script>
+
+const sidebar = document.getElementById("sidebar");
+const menuBtn = document.getElementById("menuBtn");
+const overlay = document.getElementById("overlay");
+const dropdownBtns = document.querySelectorAll(".dropdown-btn");
+
+// Toggle sidebar
+menuBtn.addEventListener("click", () => {
+  sidebar.classList.toggle("active");
+  overlay.classList.toggle("active");
+});
+
+// Tutup sidebar kalau klik overlay
+overlay.addEventListener("click", () => {
+  sidebar.classList.remove("active");
+  overlay.classList.remove("active");
+});
+
+// Tutup sidebar kalau klik link di dalam sidebar
+const sidebarLinks = document.querySelectorAll(".sidebar a");
+sidebarLinks.forEach(link => {
+  link.addEventListener("click", () => {
+    sidebar.classList.remove("active");
+    overlay.classList.remove("active");
+  });
+});
+
+// Dropdown toggle (klik tombol Data ▼ buka/tutup isinya)
+dropdownBtns.forEach(btn => {
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation(); // biar klik dropdown gak nutup sidebar
+    btn.nextElementSibling.classList.toggle("active");
+  });
+});
+
+
+
+  </script>
+</body>
+</html>

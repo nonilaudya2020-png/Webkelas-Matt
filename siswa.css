@@ -1,0 +1,256 @@
+/* Reset box-sizing */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Body */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f9f9f9;
+}
+
+/* Sidebar */
+.sidebar {
+  height: 100%;
+  width: 250px;
+  position: fixed;
+  top: 0;
+  left: -250px;
+  background: #2c3e50;
+  color: #fff;
+  padding-top: 20px;
+  transition: 0.3s;
+  z-index: 1000;
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+.sidebar h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.sidebar a,
+.sidebar .dropdown-btn {
+  padding: 10px 20px;
+  display: block;
+  text-decoration: none;
+  color: #fff;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box; /* fix offside */
+}
+
+.sidebar a:hover,
+.sidebar .dropdown-btn:hover {
+  background: #34495e;
+}
+
+.dropdown-container {
+  display: none;
+  padding-left: 20px;
+}
+
+.dropdown-container.active {
+  display: block;
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  z-index: 900;
+}
+
+.overlay.active {
+  display: block;
+}
+
+/* Main Content */
+.main-content {
+  margin-left: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: 0.3s;
+}
+
+.logo {
+border-radius: 50px;
+
+
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #ecf0f1;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.menu-btn {
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.content {
+  flex: 1;
+  margin: 20px 0;
+  text-align: center; /* ketengahin teks */
+}
+
+/* Footer */
+footer {
+  background: #00adb5;
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  border-radius: 0;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%; /* full width */
+}
+
+/* Desktop Mode */
+@media (min-width: 768px) {
+  .main-content {
+    margin-left: 0; /* biar tetap responsif */
+  }
+  .overlay {
+    display: none !important; /* overlay gak dipakai di layar gede */
+  }
+}
+
+/* Mengatur dasar halaman */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #e9ecef; /* Warna latar belakang halaman */
+    margin: 0;
+    padding: 30px;
+}
+
+/* Kontainer utama untuk tabel dan tombol */
+.container {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Tombol Tambah Siswa */
+.btn-tambah {
+    background-color: #28a745; /* Warna hijau */
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-tambah:hover {
+    background-color: #218838; /* Warna hijau lebih gelap saat disentuh */
+}
+
+/* Style Tabel */
+.tabel-siswa {
+    width: 100%;
+    border-collapse: collapse; /* Menghilangkan jarak antar border sel */
+}
+
+/* Header Tabel */
+.tabel-siswa thead th {
+    background-color: #007bff; /* Warna biru primer */
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Badan Tabel dan Sel */
+.tabel-siswa tbody td {
+    padding: 10px 15px; /* Padding disesuaikan sedikit */
+    border-bottom: 1px solid #dee2e6; /* Garis pemisah antar baris */
+    color: #495057;
+    vertical-align: middle; /* Memastikan konten sel sejajar di tengah secara vertikal */
+}
+
+/* Zebra-striping untuk baris tabel agar mudah dibaca */
+.tabel-siswa tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+.tabel-siswa tbody tr:hover {
+    background-color: #e2e6ea; /* Warna saat baris disorot */
+}
+
+/* Kolom Aksi */
+.tabel-siswa .kolom-aksi {
+    text-align: center;
+}
+
+/* Tombol Aksi (Edit & Delete) */
+.btn-aksi {
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+    color: white;
+    cursor: pointer;
+    margin: 0 4px;
+    transition: opacity 0.3s ease;
+}
+
+.btn-aksi:hover {
+    opacity: 0.8;
+}
+
+.btn-edit {
+    background-color: #ffc107; /* Warna kuning */
+    color: #212529;
+}
+
+.btn-delete {
+    background-color: #dc3545; /* Warna merah */
+}
+
+/* -- [BARU] Style untuk kolom input catatan -- */
+.input-catatan {
+    width: 95%;
+    padding: 8px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    background-color: #f8f9fa;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-catatan:focus {
+    outline: none;
+    border-color: #80bdff;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
